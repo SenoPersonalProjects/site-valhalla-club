@@ -370,7 +370,7 @@ export function TeamSection() {
                       className={`valhalla-cut-corners flex min-h-14 w-full touch-manipulation items-center gap-2 border px-3 py-2.5 text-left transition-[border-color,background-color] focus-visible:outline-2 focus-visible:outline-primary motion-reduce:transition-none sm:hidden ${
                         isOpen
                           ? "border-primary/70 bg-primary/10"
-                          : "border-border bg-surface-elevated"
+                          : "border-border-strong bg-surface-elevated"
                       }`}
                       onClick={() =>
                         setOpenRole((currentRole) =>

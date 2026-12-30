@@ -93,7 +93,7 @@ export function Header() {
             aria-controls="mobile-navigation"
             aria-expanded={isMenuOpen}
             aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
-            className="valhalla-cut-corners grid size-11 place-items-center border border-border bg-surface text-foreground transition-colors hover:border-primary hover:text-primary lg:hidden"
+            className="valhalla-cut-corners grid size-11 place-items-center border border-border-strong bg-surface text-foreground transition-colors hover:border-primary hover:text-primary lg:hidden"
             onClick={() => setIsMenuOpen((current) => !current)}
             ref={menuButtonRef}
             type="button"

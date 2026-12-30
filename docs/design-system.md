@@ -35,7 +35,7 @@ Os tokens vivem em `apps/web/src/app/globals.css` e as fontes são configuradas 
 - `.valhalla-cut-corners` é o recorte reutilizável de CTAs e controles;
 - `.valhalla-hero` compõe o fundo do Hero;
 - `:focus-visible` global usa `focus` com contorno de 2px;
-- `prefers-reduced-motion` remove scroll suave e os componentes usam variantes `motion-reduce` onde há transição.
+- `prefers-reduced-motion` remove scroll suave, zera transições e animações, e faz o carrossel trocar de slide sem deslizamento. Controles que dependem do contorno ou do traço para serem percebidos usam `--neutral-border-strong` (`#667780`, pelo menos 3:1 sobre os três fundos); `--neutral-border` segue nas divisórias decorativas.
 
 ## Componentes reutilizáveis
 

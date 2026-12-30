@@ -15,6 +15,7 @@
   --neutral-surface: #14191d;
   --neutral-elevated: #1d2429;
   --neutral-border: #2d3940;
+  --neutral-border-strong: #667780;
   --neutral-silver: #f4f7fa;
   --neutral-metal: #a9b4ba;
 
@@ -39,6 +40,7 @@
   --muted-foreground: var(--neutral-metal);
 
   --border: var(--neutral-border);
+  --border-strong: var(--neutral-border-strong);
   --focus: var(--valhalla-blue);
 }
 
@@ -71,6 +73,7 @@
   --color-muted-foreground: var(--muted-foreground);
 
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-focus: var(--focus);
 
   /* Typography */
@@ -189,5 +192,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

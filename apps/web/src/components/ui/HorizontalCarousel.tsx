@@ -21,6 +21,10 @@ type HorizontalCarouselProps = {
   slideClassName: string;
 };
 
+// Com reducao de movimento, o Embla salta para o slide em vez de deslizar.
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function CarouselArrow({
   direction,
 }: {
@@ -206,7 +210,7 @@ export function HorizontalCarousel({
 
     const timer = window.setTimeout(
       () => {
-        carouselApi.scrollNext();
+        carouselApi.scrollNext(prefersReducedMotion());
       },
       autoplay?.delayMs ?? 7000,
     );
@@ -228,17 +232,17 @@ export function HorizontalCarousel({
   };
 
   const scrollPrevious = () => {
-    carouselApi?.scrollPrev();
+    carouselApi?.scrollPrev(prefersReducedMotion());
   };
 
   const scrollNext = () => {
-    carouselApi?.scrollNext();
+    carouselApi?.scrollNext(prefersReducedMotion());
   };
 
   const goToLogicalSlide = (
     index: number,
   ) => {
-    carouselApi?.scrollTo(index);
+    carouselApi?.scrollTo(index, prefersReducedMotion());
   };
 
   return (
@@ -339,10 +343,10 @@ export function HorizontalCarousel({
                 >
                   <span
                     aria-hidden="true"
-                    className={`h-px w-full transition-colors ${
+                    className={`w-full transition-colors ${
                       currentSlide === index
-                        ? "bg-primary"
-                        : "bg-border group-hover:bg-primary/50"
+                        ? "h-[3px] bg-primary"
+                        : "h-px bg-border-strong group-hover:bg-primary/50"
                     }`}
                   />
                 </button>
@@ -383,7 +387,7 @@ export function HorizontalCarousel({
 
             <button
               aria-label="Ver item anterior"
-              className="group flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-border text-muted-foreground transition-[border-color,color,background-color] hover:border-primary/70 hover:bg-surface-elevated hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-30"
+              className="group flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-border-strong text-muted-foreground transition-[border-color,color,background-color] hover:border-primary/70 hover:bg-surface-elevated hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-30"
               disabled={
                 !canScrollPrevious
               }
