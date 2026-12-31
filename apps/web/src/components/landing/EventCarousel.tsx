@@ -375,7 +375,7 @@ function EventCard({
           {event.name}
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-6 text-pretty text-muted-foreground sm:text-base">
+        <p className="mt-2 text-sm leading-6 text-pretty text-muted-foreground sm:text-base">
           {event.description}
         </p>
 
@@ -420,8 +420,10 @@ function EventCard({
 
         {event.details ? (
           <details className="group/details mt-3 border-t border-border">
-            <summary className="flex min-h-10 cursor-pointer list-none touch-manipulation items-center justify-between gap-4 text-sm font-semibold text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4 focus-visible:ring-offset-surface [&::-webkit-details-marker]:hidden">
-              <span>Saiba mais</span>
+            <summary className="flex min-h-11 cursor-pointer list-none touch-manipulation items-center justify-between gap-4 text-sm font-semibold text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4 focus-visible:ring-offset-surface [&::-webkit-details-marker]:hidden">
+              <span>
+                Saiba mais<span className="sr-only"> sobre {event.name}</span>
+              </span>
               <span
                 aria-hidden="true"
                 className="flex h-8 w-8 items-center justify-center rounded-full border border-primary/30 transition-[border-color,transform] duration-200 group-open/details:rotate-90 group-hover/details:border-primary motion-reduce:transition-none"

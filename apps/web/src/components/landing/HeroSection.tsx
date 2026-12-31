@@ -50,6 +50,7 @@ export function HeroSection() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
               className="valhalla-cut-corners inline-flex w-full items-center justify-center gap-3 bg-primary px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary-hover sm:w-auto"
+              aria-describedby="aviso-whatsapp"
               href="https://chat.whatsapp.com/LRez0Uss18tALMr6AHgYDM"
               rel="noreferrer"
               target="_blank"
@@ -58,6 +59,10 @@ export function HeroSection() {
               <span aria-hidden="true">→</span>
             </a>
           </div>
+
+          <p className="mt-3 text-sm text-muted-foreground" id="aviso-whatsapp">
+            Abre o WhatsApp em uma nova aba.
+          </p>
 
         </div>
       </div>

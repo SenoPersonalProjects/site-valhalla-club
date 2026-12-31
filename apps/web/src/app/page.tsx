@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-background text-foreground">
+      <main id="conteudo" className="min-h-screen bg-background text-foreground">
         <HeroSection />
         <AboutSection />
         <NewsSection />
