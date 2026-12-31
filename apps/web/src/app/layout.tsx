@@ -6,6 +6,7 @@ import {
   MedievalSharp,
 } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "./site-url";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -32,17 +33,14 @@ const medievalSharp = MedievalSharp({
   variable: "--font-medieval-sharp",
   display: "swap",
   weight: "400",
+  // Nenhum componente usa a fonte hoje: nao pre-carregar.
+  preload: false,
 });
 
 const siteName = "Valhalla Club";
 const siteTitle = "Valhalla Club | RPG de Mesa";
 const siteDescription =
   "Conheça o Valhalla Club, uma comunidade de RPG de mesa em Aracaju com mesas, eventos e aventuras para jogadores iniciantes e experientes.";
-const siteUrl =
-  process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
