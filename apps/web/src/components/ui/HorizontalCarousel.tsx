@@ -297,7 +297,7 @@ export function HorizontalCarousel({
 
               return (
                 <li
-                  className={`flex min-w-0 max-w-full last:mr-4 lg:last:mr-5 ${slideClassName}`}
+                  className={`flex min-w-0 max-w-full ${shouldLoop ? "last:mr-4 lg:last:mr-5" : ""} ${slideClassName}`}
                   inert={
                     isVisible === undefined
                       ? undefined

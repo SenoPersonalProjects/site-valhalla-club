@@ -375,7 +375,7 @@ function EventCard({
           {event.name}
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-6 text-pretty text-muted-foreground sm:text-base">
+        <p className="mt-2 text-sm leading-6 text-pretty text-muted-foreground sm:text-base">
           {event.description}
         </p>
 
