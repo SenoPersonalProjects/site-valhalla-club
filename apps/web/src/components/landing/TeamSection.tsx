@@ -357,6 +357,11 @@ export function TeamSection() {
             title="Envolvidos"
           />
 
+          {/* Sem JavaScript o acordeao nao abre: mostrar todos os grupos. */}
+          <noscript>
+            <style>{"#equipe [id^=team-role-panel]{display:flex}"}</style>
+          </noscript>
+
           <div className="relative mt-10 space-y-3 sm:mt-14 sm:space-y-12">
             {memberGroups.map(({ role, members }) => {
               const isOpen = openRole === role;
@@ -431,12 +436,10 @@ export function TeamSection() {
                   </h3>
 
                   <div
-                    aria-labelledby={`team-role-${role}`}
                     className={`${
                       isOpen ? "mt-3 flex" : "hidden"
                     } ml-4 flex-wrap justify-center gap-2 border-l border-primary/30 pl-3 sm:ml-0 sm:mt-5 sm:flex sm:gap-3 sm:border-l-0 sm:pl-0`}
                     id={`team-role-panel-${role}`}
-                    role="region"
                   >
                     {members.map((member) => (
                       <MemberCard

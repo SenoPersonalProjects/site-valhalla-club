@@ -112,6 +112,10 @@ export function HorizontalCarousel({
   const [currentSlide, setCurrentSlide] =
     useState(0);
 
+  // Posicoes reais de rolagem: com 2 ou 3 cartoes visiveis sao menos que os itens.
+  const [snapCount, setSnapCount] =
+    useState(itemCount);
+
   const [slidesInView, setSlidesInView] =
     useState<number[] | null>(null);
 
@@ -143,8 +147,10 @@ export function HorizontalCarousel({
       const physicalIndex =
         carouselApi.selectedScrollSnap();
 
-      setCurrentSlide(
-        physicalIndex % itemCount,
+      setCurrentSlide(physicalIndex);
+
+      setSnapCount(
+        carouselApi.scrollSnapList().length,
       );
 
       setCanScrollPrevious(
@@ -198,7 +204,7 @@ export function HorizontalCarousel({
         updateCarouselState,
       );
     };
-  }, [carouselApi, itemCount]);
+  }, [carouselApi]);
 
   useEffect(() => {
     if (
@@ -291,10 +297,6 @@ export function HorizontalCarousel({
 
               return (
                 <li
-                  aria-label={`${
-                    (index % itemCount) + 1
-                  } de ${itemCount}`}
-                  aria-roledescription="slide"
                   className={`flex min-w-0 max-w-full last:mr-4 lg:last:mr-5 ${slideClassName}`}
                   inert={
                     isVisible === undefined
@@ -302,9 +304,17 @@ export function HorizontalCarousel({
                       : !isVisible
                   }
                   key={`carousel-physical-${index}`}
-                  role="group"
                 >
-                  {slide}
+                  <div
+                    aria-label={`${
+                      (index % itemCount) + 1
+                    } de ${itemCount}`}
+                    aria-roledescription="slide"
+                    className="flex w-full min-w-0"
+                    role="group"
+                  >
+                    {slide}
+                  </div>
                 </li>
               );
             },
@@ -319,7 +329,7 @@ export function HorizontalCarousel({
             className="flex gap-1.5"
             role="group"
           >
-            {logicalSlides.map(
+            {logicalSlides.slice(0, snapCount).map(
               (slide, index) => (
                 <button
                   aria-current={
@@ -330,7 +340,7 @@ export function HorizontalCarousel({
                   aria-label={`Ir para o item ${
                     index + 1
                   }`}
-                  className="group flex h-8 w-9 touch-manipulation items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                  className="group flex size-11 touch-manipulation items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                   key={`pagination-${
                     isValidElement(slide)
                       ? (slide.key ?? index)
@@ -387,8 +397,8 @@ export function HorizontalCarousel({
 
             <button
               aria-label="Ver item anterior"
-              className="group flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-border-strong text-muted-foreground transition-[border-color,color,background-color] hover:border-primary/70 hover:bg-surface-elevated hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-30"
-              disabled={
+              className="group flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-border-strong text-muted-foreground transition-[border-color,color,background-color] hover:border-primary/70 hover:bg-surface-elevated hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus aria-disabled:cursor-not-allowed aria-disabled:opacity-30"
+              aria-disabled={
                 !canScrollPrevious
               }
               onClick={scrollPrevious}
@@ -399,8 +409,8 @@ export function HorizontalCarousel({
 
             <button
               aria-label="Ver próximo item"
-              className="group flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-primary/60 text-primary transition-[border-color,color,background-color] hover:border-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-30"
-              disabled={!canScrollNext}
+              className="group flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-primary/60 text-primary transition-[border-color,color,background-color] hover:border-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus aria-disabled:cursor-not-allowed aria-disabled:opacity-30"
+              aria-disabled={!canScrollNext}
               onClick={scrollNext}
               type="button"
             >
