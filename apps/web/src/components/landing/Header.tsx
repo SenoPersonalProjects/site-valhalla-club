@@ -33,6 +33,13 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-xl">
+      <a
+        className="sr-only bg-primary text-sm font-bold text-primary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:px-5 focus:py-3"
+        href="#conteudo"
+      >
+        Pular para o conteúdo
+      </a>
+
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-primary/70 to-transparent"
@@ -125,7 +132,7 @@ export function Header() {
       </div>
 
       {isMenuOpen ? (
-        <div className="border-t border-border/80 bg-background/98 px-5 py-5 shadow-2xl shadow-black/40 sm:px-10 lg:hidden">
+        <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-border/80 bg-background/98 px-5 py-5 shadow-2xl shadow-black/40 sm:px-10 lg:hidden">
           <nav
             aria-label="Navegação em dispositivos móveis"
             className="mx-auto grid max-w-7xl gap-2"

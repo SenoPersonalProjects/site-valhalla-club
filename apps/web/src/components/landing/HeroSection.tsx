@@ -56,6 +56,10 @@ export function HeroSection() {
             >
               Entre para o Valhalla
               <span aria-hidden="true">→</span>
+              <span className="sr-only">
+                {" "}
+                (abre o WhatsApp em uma nova aba)
+              </span>
             </a>
           </div>
 

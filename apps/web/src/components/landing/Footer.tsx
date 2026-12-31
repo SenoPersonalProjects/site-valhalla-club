@@ -131,7 +131,7 @@ export function Footer() {
             </div>
 
             <a
-              className="mt-4 inline-flex min-h-9 items-center gap-3 break-words text-sm text-muted-foreground transition-colors hover:text-primary"
+              className="mt-4 inline-flex min-h-11 items-center gap-3 break-words text-sm text-muted-foreground transition-colors hover:text-primary"
               href="mailto:valhallaclubrpg@gmail.com"
             >
               <svg
@@ -196,7 +196,7 @@ export function Footer() {
               {footerLinks.map((link) => (
                 <li key={link.href}>
                   <a
-                    className="inline-flex min-h-8 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
                     href={link.href}
                   >
                     {link.label}
@@ -245,7 +245,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Valhalla Club RPG de Mesa.</p>
           <a
             aria-label="Voltar ao início"
-            className="group grid size-10 shrink-0 place-items-center transition-colors hover:text-foreground sm:inline-flex sm:h-7 sm:w-auto sm:gap-2"
+            className="group grid size-11 shrink-0 place-items-center transition-colors hover:text-foreground sm:inline-flex sm:h-11 sm:w-auto sm:gap-2"
             href="#inicio"
           >
             <span className="hidden sm:inline">Voltar ao início</span>
